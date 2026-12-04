@@ -29,11 +29,11 @@ cd C:\Users\HP\Desktop\projects\backend-learning
 ## Docker image build karein
 
 ```powershell
-docker build -t backend-learning .
+docker build -t my-node-app:latest .
 ```
 
 - `docker build`: Dockerfile ke instructions ke according image build karta hai.
-- `-t backend-learning`: Image ko `backend-learning` naam aur tag deta hai.
+- `-t my-node-app:latest`: Local image ko `my-node-app` naam aur `latest` tag deta hai.
 - `.`: Current folder ko build context ke liye use karta hai.
 - Dockerfile ke according project dependencies install hoti hain aur port `5000` expose hota hai.
 
@@ -48,14 +48,14 @@ docker images
 ## Docker container run karein
 
 ```powershell
-docker run --name backend-container -p 5000:5000 --env-file .env backend-learning
+docker run --name backend-container -p 5000:5000 --env-file .env my-node-app:latest
 ```
 
 - `docker run`: Image se naya container start karta hai.
 - `--name backend-container`: Container ko `backend-container` naam deta hai.
 - `-p 5000:5000`: Host ke port `5000` ko container ke port `5000` se map karta hai.
 - `--env-file .env`: Project ki `.env` file ke environment variables container me load karta hai.
-- `backend-learning`: Container start karne ke liye use hone wali image hai.
+- `my-node-app:latest`: Container start karne ke liye use hone wali local image hai.
 
 Container start hone ke baad terminal par ye message aa sakta hai:
 
@@ -66,7 +66,7 @@ Server is running on port: 5000
 ## Container ko background me run karein
 
 ```powershell
-docker run -d --name backend-container -p 5000:5000 --env-file .env backend-learning
+docker run -d --name backend-container -p 5000:5000 --env-file .env my-node-app:latest
 ```
 
 - `-d`: Container ko detached ya background mode me run karta hai.
@@ -193,10 +193,50 @@ docker rm -f backend-container
 ## Docker image remove karein
 
 ```powershell
-docker rmi backend-learning
+docker rmi my-node-app:latest
 ```
 
 `docker rmi` local Docker image ko remove karta hai.
+
+## Docker Hub par login karein
+
+Docker Hub account se login karne ke liye:
+
+```powershell
+docker login
+```
+
+`docker login` Docker Hub username aur password ya Personal Access Token ke liye authentication prompt karta hai.
+
+## Docker image ko Docker Hub ke naam se tag karein
+
+Pehle local image ko Docker Hub repository name ke format me tag karein:
+
+```powershell
+docker tag my-node-app:latest abhiishek2003/my-node-app:latest
+```
+
+- `docker tag`: Existing local image ko naya Docker Hub repository name aur tag deta hai.
+- `my-node-app:latest`: Local source image aur uska tag hai.
+- `abhiishek2003/my-node-app:latest`: Docker Hub repository aur remote image tag hai.
+
+Tagged image verify karein:
+
+```powershell
+docker images
+```
+
+`docker images` me `my-node-app` aur `abhiishek2003/my-node-app` dono images dikhenge.
+
+## Docker Hub par image push karein
+
+```powershell
+docker push abhiishek2003/my-node-app:latest
+```
+
+`docker push` tagged image ko Docker Hub repository `abhiishek2003/my-node-app` me upload karta hai.
+
+Push ke baad Docker Hub par image ki public ya private visibility ke according available hogi.
 
 ## Dockerfile ka Docker explanation
 
